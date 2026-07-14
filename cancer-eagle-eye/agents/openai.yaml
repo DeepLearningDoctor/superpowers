@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cancer Eagle Eye"
+  short_description: "Build high-yield cancer overview diagrams"
+  default_prompt: "Use $cancer-eagle-eye to create a complete Excalidraw overview for pancreatic cancer."
