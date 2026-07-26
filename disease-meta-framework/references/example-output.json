@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "disease": {"name": "Illustrative disease", "subtype": null, "icd_10_cm": null, "disease_category": null},
+  "scope": {"population": "United States adults", "geography": "United States", "as_of_date": "2026-07-26", "assumptions": ["Illustrative structure only; not clinical or economic evidence."]},
+  "profile": {
+    "identity": {"summary": "Replace with evidence-backed content.", "items": [], "source_ids": []},
+    "epidemiology": {"summary": null, "items": [{"label": "US incidence", "value": null, "estimate": null, "context": "Report calendar period and denominator when available.", "evidence_note": null, "source_ids": []}], "source_ids": []},
+    "natural_history_timeline": {"summary": null, "items": [{"label": "Risk-factor exposure to preclinical disease", "value": null, "estimate": null, "context": "State biological anchor events.", "evidence_note": "May be unknown or variable.", "source_ids": []}], "source_ids": []},
+    "disease_burden": {"summary": null, "items": [], "source_ids": []},
+    "diagnostic_characteristics": {"summary": null, "items": [{"label": "Diagnostic difficulty", "value": null, "estimate": null, "context": "Specify recognition, access, or test-performance barriers.", "evidence_note": null, "source_ids": []}], "source_ids": []},
+    "treatment_characteristics": {"summary": null, "items": [], "source_ids": []},
+    "economic_burden_us": {"summary": null, "items": [{"label": "Annual direct medical cost", "value": null, "estimate": null, "context": "State payer/perspective and price year.", "evidence_note": null, "source_ids": []}], "source_ids": []},
+    "outcomes": {"summary": null, "items": [], "source_ids": []},
+    "follow_up_characteristics": {"summary": null, "items": [], "source_ids": []},
+    "public_health_impact": {"summary": null, "items": [], "source_ids": []},
+    "research_landscape": {"summary": null, "items": [], "source_ids": []}
+  },
+  "evidence": {"sources": [], "data_gaps": ["All values in this example are intentionally null; replace with scope-matched evidence."]}
+}

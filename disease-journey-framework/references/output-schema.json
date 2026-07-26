@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/disease-journey-framework.json",
+  "title": "Disease Journey Framework Output",
+  "type": "object",
+  "required": ["schema_version", "disease", "scope", "stages", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "disease": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "subtype": {"type": ["string", "null"]}, "aliases": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "scope": {"type": "object", "required": ["population", "geography", "care_setting", "assumptions"], "properties": {"population": {"type": "string"}, "geography": {"type": "string"}, "care_setting": {"type": "string"}, "assumptions": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "stages": {"type": "object", "required": ["risk_factors", "preclinical_disease", "clinical_manifestations", "diagnosis", "management", "outcomes", "follow_up"], "properties": {
+      "risk_factors": {"$ref": "#/$defs/section"},
+      "preclinical_disease": {"$ref": "#/$defs/section"},
+      "clinical_manifestations": {"$ref": "#/$defs/section"},
+      "diagnosis": {"$ref": "#/$defs/diagnosis"},
+      "management": {"$ref": "#/$defs/section"},
+      "outcomes": {"$ref": "#/$defs/section"},
+      "follow_up": {"$ref": "#/$defs/section"}
+    }, "additionalProperties": false},
+    "evidence": {"$ref": "#/$defs/evidence"}
+  },
+  "$defs": {
+    "section": {"type": "object", "required": ["summary", "items", "source_ids"], "properties": {"summary": {"type": ["string", "null"]}, "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}, "source_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "item": {"type": "object", "required": ["label", "details", "source_ids"], "properties": {"label": {"type": "string"}, "details": {"type": ["string", "null"]}, "category": {"type": ["string", "null"]}, "estimate": {"$ref": "#/$defs/estimate"}, "evidence_note": {"type": ["string", "null"]}, "source_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "diagnosis": {"type": "object", "required": ["summary", "items", "source_ids", "latest_guideline", "criteria"], "properties": {"summary": {"type": ["string", "null"]}, "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}, "source_ids": {"type": "array", "items": {"type": "string"}}, "latest_guideline": {"type": ["object", "null"], "properties": {"title": {"type": "string"}, "publisher": {"type": "string"}, "version_or_date": {"type": "string"}, "url": {"type": "string"}}, "required": ["title", "publisher", "version_or_date", "url"], "additionalProperties": false}, "criteria": {"type": "array", "items": {"$ref": "#/$defs/item"}}}, "additionalProperties": false},
+    "estimate": {"type": ["object", "null"], "properties": {"value": {"type": ["number", "string", "null"]}, "unit": {"type": ["string", "null"]}, "range": {"type": ["string", "null"]}, "denominator": {"type": ["string", "null"]}, "time_horizon": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "evidence": {"type": "object", "required": ["sources", "data_gaps"], "properties": {"sources": {"type": "array", "items": {"type": "object", "required": ["id", "title", "publisher", "url", "source_type"], "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "publisher": {"type": "string"}, "url": {"type": "string"}, "source_type": {"type": "string"}, "publication_or_update_date": {"type": ["string", "null"]}}, "additionalProperties": false}}, "data_gaps": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "disease": {"name": "Illustrative disease", "subtype": null, "aliases": []},
+  "scope": {"population": "Adults", "geography": "United States", "care_setting": "General clinical care", "assumptions": ["Illustrative structure only; not clinical evidence."]},
+  "stages": {
+    "risk_factors": {"summary": "Replace with evidence-backed content.", "items": [{"label": "Example modifiable factor", "details": "Association and population would be specified.", "category": "modifiable", "estimate": null, "evidence_note": null, "source_ids": ["example-1"]}], "source_ids": ["example-1"]},
+    "preclinical_disease": {"summary": null, "items": [], "source_ids": []},
+    "clinical_manifestations": {"summary": null, "items": [], "source_ids": []},
+    "diagnosis": {"summary": null, "items": [], "source_ids": [], "latest_guideline": null, "criteria": []},
+    "management": {"summary": null, "items": [], "source_ids": []},
+    "outcomes": {"summary": null, "items": [], "source_ids": []},
+    "follow_up": {"summary": null, "items": [], "source_ids": []}
+  },
+  "evidence": {"sources": [{"id": "example-1", "title": "Example source placeholder", "publisher": "Replace before use", "url": "https://example.org", "source_type": "placeholder", "publication_or_update_date": null}], "data_gaps": ["All clinical content in this example is intentionally non-evidentiary."]}
+}

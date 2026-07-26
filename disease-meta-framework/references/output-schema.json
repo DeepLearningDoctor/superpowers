@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/schemas/disease-meta-framework.json",
+  "title": "Disease Meta Framework Output",
+  "type": "object",
+  "required": ["schema_version", "disease", "scope", "profile", "evidence"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "disease": {"type": "object", "required": ["name"], "properties": {"name": {"type": "string"}, "subtype": {"type": ["string", "null"]}, "icd_10_cm": {"type": ["string", "null"]}, "disease_category": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "scope": {"type": "object", "required": ["population", "geography", "as_of_date", "assumptions"], "properties": {"population": {"type": "string"}, "geography": {"type": "string"}, "as_of_date": {"type": "string"}, "assumptions": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "profile": {"type": "object", "required": ["identity", "epidemiology", "natural_history_timeline", "disease_burden", "diagnostic_characteristics", "treatment_characteristics", "economic_burden_us", "outcomes", "follow_up_characteristics", "public_health_impact", "research_landscape"], "properties": {
+      "identity": {"$ref": "#/$defs/section"}, "epidemiology": {"$ref": "#/$defs/section"}, "natural_history_timeline": {"$ref": "#/$defs/section"}, "disease_burden": {"$ref": "#/$defs/section"}, "diagnostic_characteristics": {"$ref": "#/$defs/section"}, "treatment_characteristics": {"$ref": "#/$defs/section"}, "economic_burden_us": {"$ref": "#/$defs/section"}, "outcomes": {"$ref": "#/$defs/section"}, "follow_up_characteristics": {"$ref": "#/$defs/section"}, "public_health_impact": {"$ref": "#/$defs/section"}, "research_landscape": {"$ref": "#/$defs/section"}
+    }, "additionalProperties": false},
+    "evidence": {"$ref": "#/$defs/evidence"}
+  },
+  "$defs": {
+    "section": {"type": "object", "required": ["summary", "items", "source_ids"], "properties": {"summary": {"type": ["string", "null"]}, "items": {"type": "array", "items": {"$ref": "#/$defs/item"}}, "source_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "item": {"type": "object", "required": ["label", "value", "source_ids"], "properties": {"label": {"type": "string"}, "value": {"type": ["string", "number", "boolean", "null"]}, "estimate": {"$ref": "#/$defs/estimate"}, "context": {"type": ["string", "null"]}, "evidence_note": {"type": ["string", "null"]}, "source_ids": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false},
+    "estimate": {"type": ["object", "null"], "properties": {"value": {"type": ["number", "string", "null"]}, "unit": {"type": ["string", "null"]}, "range": {"type": ["string", "null"]}, "denominator": {"type": ["string", "null"]}, "time_horizon": {"type": ["string", "null"]}, "calendar_period": {"type": ["string", "null"]}, "price_year": {"type": ["string", "null"]}, "currency": {"type": ["string", "null"]}}, "additionalProperties": false},
+    "evidence": {"type": "object", "required": ["sources", "data_gaps"], "properties": {"sources": {"type": "array", "items": {"type": "object", "required": ["id", "title", "publisher", "url", "source_type"], "properties": {"id": {"type": "string"}, "title": {"type": "string"}, "publisher": {"type": "string"}, "url": {"type": "string"}, "source_type": {"type": "string"}, "publication_or_update_date": {"type": ["string", "null"]}}, "additionalProperties": false}}, "data_gaps": {"type": "array", "items": {"type": "string"}}}, "additionalProperties": false}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Disease Meta Framework"
+  short_description: "Research disease burden and care metadata"
+  default_prompt: "Use $disease-meta-framework to research and return a structured JSON meta-profile for a disease."

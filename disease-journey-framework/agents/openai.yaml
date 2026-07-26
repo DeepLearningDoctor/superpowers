@@ -1,0 +1,4 @@
+interface:
+  display_name: "Disease Journey Framework"
+  short_description: "Research a structured disease journey"
+  default_prompt: "Use $disease-journey-framework to research and return a structured JSON profile for a disease."
