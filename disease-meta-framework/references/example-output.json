@@ -13,7 +13,12 @@
     "outcomes": {"summary": null, "items": [], "source_ids": []},
     "follow_up_characteristics": {"summary": null, "items": [], "source_ids": []},
     "public_health_impact": {"summary": null, "items": [], "source_ids": []},
-    "research_landscape": {"summary": null, "items": [], "source_ids": []}
+    "research_landscape": {"summary": null, "items": [], "source_ids": []},
+    "time_and_cost_card": {
+      "time": [{"id": "symptoms_to_diagnosis", "label": "Symptoms to diagnosis", "from_event": "First symptoms", "to_event": "Confirmed diagnosis", "reporting_basis": "reported_range", "estimate": {"value": "7–21", "unit": "days", "range": "7–21 days", "denominator": null, "time_horizon": null, "calendar_period": null, "price_year": null, "currency": null}, "context": "Illustrative only", "evidence_note": "Replace with scope-matched literature.", "source_ids": []}],
+      "cost_us": [{"id": "annual_direct_cost", "label": "Annual direct medical cost", "cost_type": "annual", "perspective": "US health-care payer", "reporting_basis": "crude_approximation", "estimate": {"value": 1000, "unit": "USD per patient-year", "range": null, "denominator": "Per patient", "time_horizon": "1 year", "calendar_period": null, "price_year": "2026", "currency": "USD"}, "context": "Illustrative only", "evidence_note": "Replace with a sourced price-year estimate.", "source_ids": []}],
+      "source_ids": []
+    }
   },
   "evidence": {"sources": [], "data_gaps": ["All values in this example are intentionally null; replace with scope-matched evidence."]}
 }
